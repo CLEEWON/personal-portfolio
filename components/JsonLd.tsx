@@ -34,6 +34,7 @@ export default function JsonLd() {
         sameAs: [
           "https://github.com/CLEEWON",
           "https://instagram.com/charleekimlie",
+          "https://www.linkedin.com/in/charlee-kimlie-767a16379",
         ],
       },
       {

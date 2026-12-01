@@ -118,6 +118,37 @@
     ],
     "cta": "Punya proyek? Hubungi saya"
   },
+  "faq": {
+    "title": "Pertanyaan yang",
+    "accent": "Sering Diajukan",
+    "subtitle": "Jawaban seputar jasa pembuatan website di Cianjur, Indonesia.",
+    "list": [
+      {
+        "question": "Jasa pembuatan website apa saja yang ditawarkan di Cianjur?",
+        "answer": "Website company profile, sistem payroll & HRIS, website desa & portal publik, serta aplikasi web & POS custom — dibangun dengan Laravel, Next.js, dan MySQL."
+      },
+      {
+        "question": "Teknologi apa yang digunakan untuk membuat website?",
+        "answer": "Laravel 11, Next.js, React, dan MySQL, dengan Tailwind CSS untuk antarmuka. Teknologi yang sama digunakan pada proyek di portofolio ini, seperti sistem Momoyo HRIS dan website Desa Ciharashas."
+      },
+      {
+        "question": "Apakah bisa membuat sistem payroll seperti Momoyo HRIS?",
+        "answer": "Ya. Contohnya sistem Momoyo HRIS untuk 2 cabang franchise di Cianjur, dengan penggajian karyawan yang terintegrasi evaluasi KPI, manajemen role, dan laporan PDF."
+      },
+      {
+        "question": "Apakah bisa membuat website desa?",
+        "answer": "Ya. Contohnya website Desa Ciharashas yang dibangun untuk program KKN, dengan portal publik, agenda kegiatan, galeri, artikel berita, dan panel admin."
+      },
+      {
+        "question": "Apakah website yang dibuat responsif dan mudah ditemukan di Google?",
+        "answer": "Ya. Website company profile dibuat cepat, responsif di berbagai ukuran layar, dan mudah ditemukan di Google, lengkap dengan halaman layanan, portofolio, dan kontak."
+      },
+      {
+        "question": "Bagaimana cara memesan jasa pembuatan website?",
+        "answer": "Isi formulir di bagian kontak pada halaman ini dan ceritakan proyek atau ide Anda. Saya terbuka untuk peluang kolaborasi baru."
+      }
+    ]
+  },
   "contact": {
     "title": "Hubungi",
     "accent": "Saya",

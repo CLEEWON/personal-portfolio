@@ -5,6 +5,7 @@ import Experience from "@/components/Experience";
 import Certificates from "@/components/Certificates";
 import Projects from "@/components/Projects"; // <-- Import Komponen Projects Baru
 import Services from "@/components/Services";
+import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import { getAllProjects } from "@/lib/mdx";
 import { getDictionary } from "@/lib/dictionary";
@@ -66,7 +67,10 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       {/* 7. Services Section */}
       {dict?.services && <Services dict={dict.services} />}
 
-      {/* 8. Contact Section */}
+      {/* 8. FAQ Section */}
+      {dict?.faq && <Faq dict={dict.faq} />}
+
+      {/* 9. Contact Section */}
       {dict?.contact && <Contact dict={dict.contact} />}
     </div>
   );

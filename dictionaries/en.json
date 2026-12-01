@@ -118,6 +118,37 @@
     ],
     "cta": "Have a project? Contact me"
   },
+  "faq": {
+    "title": "Frequently Asked",
+    "accent": "Questions",
+    "subtitle": "Answers about website development services in Cianjur, Indonesia.",
+    "list": [
+      {
+        "question": "What website development services are offered in Cianjur?",
+        "answer": "Company profile websites, payroll & HRIS systems, village websites & public portals, and custom web apps & POS — built with Laravel, Next.js, and MySQL."
+      },
+      {
+        "question": "What technologies are used to build the websites?",
+        "answer": "Laravel 11, Next.js, React, and MySQL, with Tailwind CSS for the interface. The same technologies were used for the projects in this portfolio, such as the Momoyo HRIS system and the Ciharashas Village website."
+      },
+      {
+        "question": "Can you build a payroll system like Momoyo HRIS?",
+        "answer": "Yes. For example, the Momoyo HRIS system for 2 franchise branches in Cianjur, with employee payroll integrated with KPI evaluation, role management, and PDF reports."
+      },
+      {
+        "question": "Can you build a village website?",
+        "answer": "Yes. For example, the Ciharashas Village website built for a KKN program, with a public portal, event agendas, galleries, news articles, and an admin panel."
+      },
+      {
+        "question": "Are the websites responsive and easy to find on Google?",
+        "answer": "Yes. Company profile websites are built to be fast, responsive across screen sizes, and easy to find on Google, complete with services, portfolio, and contact pages."
+      },
+      {
+        "question": "How do I order website development services?",
+        "answer": "Fill in the form in the contact section on this page and tell me about your project or idea. I am open to new collaboration opportunities."
+      }
+    ]
+  },
   "contact": {
     "title": "Get In",
     "accent": "Touch",

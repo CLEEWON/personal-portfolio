@@ -14,35 +14,44 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://deftvalian.vercel.app"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://charleesportfolio.vercel.app"
+  ),
   title: {
-    default: "Charlee | Web Developer",
-    template: "%s | Charlee ",
+    default:
+      "Charlee Kimlie - Fullstack Web Developer di Cianjur | Portfolio Laravel & Next.js",
+    template: "%s | Charlee Kimlie - Web Developer",
   },
   description:
-    "Website portofolio personal Fullstack Developer yang colorful dan interaktif.",
+    "Portfolio Charlee Kimlie, Fullstack Web Developer di Cianjur, Indonesia. Membangun aplikasi web dengan Laravel 11, Next.js, React dan MySQL - sistem payroll & HRIS, website desa, dan POS.",
+  authors: [{ name: "Charlee Kimlie" }],
+  creator: "Charlee Kimlie",
   openGraph: {
-    title: "Charlee | Web Developer",
-    description: "Portofolio interaktif dan modern dari seorang Web Developer.",
+    title: "Charlee Kimlie - Fullstack Web Developer",
+    description:
+      "Aplikasi web fungsional dan user-centric: Laravel 11, Next.js, React, MySQL.",
     url: "/",
-    siteName: "Charlee Kimlee",
+    siteName: "Charlee Kimlie - Portfolio",
     images: [
       {
-        url: "/images/hero.webp",
+        url: "/images/hero1.jpeg",
         width: 1200,
         height: 630,
-        alt: "Charlee Kimlee Portfolio Thumbnail",
+        alt: "Charlee Kimlie - Fullstack Web Developer, Cianjur",
       },
     ],
     locale: "id_ID",
+    alternateLocale: ["en_US"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Charlee | Web Developer",
-    description: "Portofolio interaktif dan modern dari seorang Web Developer.",
-    images: ["/images/hero.webp"],
+    title: "Charlee Kimlie - Fullstack Web Developer",
+    description:
+      "Portfolio dan proyek fullstack: Laravel 11, Next.js, React, MySQL.",
+    images: ["/images/hero1.jpeg"],
   },
+  robots: { index: true, follow: true },
 };
 
 export default async function RootLayout({
@@ -63,7 +72,7 @@ export default async function RootLayout({
         <Preloader />
         <ClientEffects />
         <MusicPlayer />
-        
+
 
         {/* 2. PERUBAHAN DISINI: Tambahkan 'as Locale' agar komponen Navbar tetap aman */}
         <Navbar locale={locale as Locale} />

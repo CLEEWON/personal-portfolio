@@ -67,9 +67,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         <div className="p-6 md:p-8 flex flex-col flex-1">
-          <h4 className="text-2xl font-black text-brand-text mb-3 group-hover:text-brand-amber transition-colors duration-300 line-clamp-1">
+          <h3 className="text-2xl font-black text-brand-text mb-3 group-hover:text-brand-amber transition-colors duration-300 line-clamp-1">
             {title}
-          </h4>
+          </h3>
 
           <p className="text-brand-text/70 font-medium leading-relaxed mb-6 line-clamp-2 flex-1">
             {description}

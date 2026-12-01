@@ -94,6 +94,30 @@
       "sourceCode": "Kode Sumber"
     }
   },
+  "services": {
+    "title": "Jasa Pembuatan",
+    "accent": "Website",
+    "subtitle": "Jasa pembuatan website di Cianjur, Indonesia — dari website company profile sampai sistem web custom dengan Laravel, Next.js, dan MySQL.",
+    "list": [
+      {
+        "title": "Website Company Profile",
+        "description": "Website profil perusahaan dan bisnis di Cianjur yang cepat, responsif, dan mudah ditemukan di Google — lengkap dengan halaman layanan, portofolio, dan kontak."
+      },
+      {
+        "title": "Sistem Payroll & HRIS",
+        "description": "Sistem penggajian karyawan yang terintegrasi dengan evaluasi KPI, manajemen role, dan laporan PDF — seperti sistem Momoyo HRIS untuk 2 cabang franchise di Cianjur."
+      },
+      {
+        "title": "Website Desa & Portal Publik",
+        "description": "Website profil desa dengan portal publik, agenda kegiatan, galeri, dan artikel berita, plus panel admin — seperti website Desa Ciharashas untuk program KKN."
+      },
+      {
+        "title": "Aplikasi Web & POS Custom",
+        "description": "Aplikasi web custom sesuai kebutuhan bisnis: sistem POS dan inventory, manajemen file cloud, sampai pengelola kata sandi — dibangun dengan Laravel 11, Next.js, dan MySQL."
+      }
+    ],
+    "cta": "Punya proyek? Hubungi saya"
+  },
   "contact": {
     "title": "Hubungi",
     "accent": "Saya",

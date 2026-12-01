@@ -101,6 +101,13 @@ export default async function ProjectDetailPage({
   const imageUrl = meta.image
     ? `https://charleesportfolio.vercel.app/${meta.image.replace(/^\/+/, "")}`
     : undefined;
+  // Path gambar di frontmatter ditulis "images/..." tanpa slash di depan.
+  // Tanpa slash, browser menyelesaikannya relatif terhadap URL halaman,
+  // jadi di /id/projects/<slug> gambarnya jadi /id/projects/images/... (404).
+  // Pakai path absolut supaya benar di semua halaman.
+  const imageSrc = meta.image
+    ? `/${meta.image.replace(/^\/+/, "")}`
+    : undefined;
   const projectUrl = `https://charleesportfolio.vercel.app/${locale}/projects/${slug}`;
 
   const jsonLd = {
@@ -157,10 +164,10 @@ export default async function ProjectDetailPage({
         {meta.title}
       </h1>
 
-      {meta.image && (
+      {imageSrc && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={meta.image}
+          src={imageSrc}
           alt={meta.title ?? slug}
           className="w-full rounded-xl mb-6"
         />

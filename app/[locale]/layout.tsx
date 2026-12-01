@@ -6,6 +6,7 @@ import Preloader from "@/components/Preloader";
 import ClientEffects from "@/components/effects/ClientEffects";
 import { Locale } from "@/lib/dictionary";
 import MusicPlayer from "@/components/MusicPlayer";
+import JsonLd from "@/components/JsonLd";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -69,6 +70,7 @@ export default async function RootLayout({
       <body
         className={`${plusJakartaSans.className} bg-brand-bg text-brand-text antialiased selection:bg-brand-pink selection:text-white `}
       >
+        <JsonLd />
         <Preloader />
         <ClientEffects />
         <MusicPlayer />

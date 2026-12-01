@@ -7,11 +7,16 @@ link: ""
 github: ""
 ---
 
-Sistem ini dikembangkan sebagai proyek Kerja Praktek untuk Franchise Momoyo Wilayah Cianjur, mencakup 2 cabang (Ciranjang & Sukaluyu).
+Sistem ini dikembangkan sebagai proyek Kerja Praktek untuk Franchise Momoyo Wilayah Cianjur, mencakup 2 cabang (Ciranjang & Sukaluyu), pada Februari sampai Juni 2026. Tujuannya adalah menyediakan satu sistem berbasis web untuk mengelola penggajian karyawan yang terintegrasi dengan evaluasi kinerja, sehingga data kehadiran, lembur, bonus, potongan, dan penilaian kinerja tidak lagi tersebar di tempat yang berbeda-beda.
 
-**Fitur utama:**
-- Manajemen role: Owner, Manager, dan Kepala Cabang dengan hak akses berbeda
-- Sistem KPI dengan 3 indikator: Kehadiran (otomatis), Kedisiplinan, dan Kontribusi Penjualan
-- Perhitungan gaji otomatis: Gaji Pokok + Upah Lembur + Bonus − Potongan
-- Modul laporan gaji & kinerja dengan ekspor PDF (DomPDF)
-- Halaman login dengan desain custom dan animasi
+**Masalah yang diselesaikan:**
+Franchise dengan dua cabang membutuhkan cara yang konsisten untuk menghitung gaji dan menilai kinerja karyawan. Setiap cabang punya karyawan dengan jadwal, kehadiran, lembur, dan kontribusi penjualan yang berbeda, sementara keputusan penggajian dan evaluasi harus tetap bisa diawasi oleh Owner. Sistem ini dirancang untuk menjawab kebutuhan itu: satu tempat untuk data karyawan, kehadiran, KPI, perhitungan gaji, dan laporan — dengan hak akses yang berbeda untuk setiap peran.
+
+**Cara membangunnya:**
+Sistem dibangun dengan Laravel 11, MySQL, dan Tailwind CSS. Struktur role dibuat bertingkat — Owner, Manager, dan Kepala Cabang — dengan hak akses yang berbeda menggunakan Laravel Gate, sehingga setiap peran hanya melihat dan mengubah data yang memang menjadi tanggung jawabnya. Sistem KPI dirancang dengan 3 indikator yang terukur: Kehadiran yang dihitung otomatis, Kedisiplinan, dan Kontribusi Penjualan. Perhitungan gaji dibuat otomatis dengan rumus Gaji Pokok + Upah Lembur + Bonus − Potongan, berdasarkan data kehadiran dan komponen gaji yang tercatat di sistem. Modul laporan gaji dan kinerja dilengkapi ekspor PDF menggunakan DomPDF, dan halaman login dibuat dengan desain custom dan animasi.
+
+**Hasilnya:**
+Owner, Manager, dan Kepala Cabang kini bekerja dalam satu sistem yang sama untuk dua cabang. Gaji dihitung otomatis dari kehadiran, lembur, bonus, dan potongan, bukan dihitung satu per satu secara terpisah. Penilaian kinerja karyawan tercatat dalam sistem KPI dengan tiga indikator yang jelas, sehingga evaluasi tidak lagi bergantung pada catatan yang tersebar. Laporan gaji dan kinerja bisa diekspor ke PDF dan dibagikan untuk keperluan administrasi franchise. Sistem ini menjadi contoh nyata bagaimana aplikasi web Laravel bisa mendigitalisasi alur kerja operasional sebuah franchise — dari pencatatan kehadiran sampai laporan gaji — dalam satu aplikasi yang terpusat.
+
+**Teknologi yang digunakan:**
+Laravel 11 untuk backend dan manajemen role, MySQL untuk menyimpan data karyawan, kehadiran, KPI, dan penggajian, serta Tailwind CSS untuk antarmuka yang rapi dan mudah digunakan. Kombinasi ini membuat sistem tetap cepat, terstruktur, dan mudah dikembangkan lebih lanjut jika franchise menambah cabang atau kebutuhan baru.

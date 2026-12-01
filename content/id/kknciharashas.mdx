@@ -7,10 +7,17 @@ link: ""
 github: ""
 ---
 
-Website ini dibangun dari nol menggunakan Laravel 11, mencakup sisi publik dan admin.
+Website ini dibangun dari nol menggunakan Laravel 11, mencakup sisi publik dan admin, untuk mendukung program Kuliah Kerja Nyata (KKN) di Desa Ciharashas, Cianjur. Tujuannya adalah memberikan desa sebuah portal publik yang resmi dan mudah diakses: warga dan pengunjung bisa melihat profil desa, agenda kegiatan, galeri foto, dan artikel berita dalam satu tempat, sementara perangkat desa bisa mengelola semua konten itu sendiri.
 
-**Fitur utama:**
-- Profil desa dan struktur pemerintahan
-- Manajemen agenda kegiatan desa
-- Galeri foto dan artikel berita
-- Panel admin untuk pengelolaan seluruh konten
+**Masalah yang diselesaikan:**
+Sebuah desa yang aktif dengan program KKN membutuhkan tempat untuk mempublikasikan informasi desa secara terpusat. Profil desa, struktur pemerintahan, agenda kegiatan, galeri, dan berita desa sebelumnya tidak tersedia dalam satu portal yang terorganisir. Website ini dirancang untuk mengisi kekosongan itu, dengan sisi publik yang informatif dan panel admin yang memungkinkan perangkat desa memperbarui konten secara mandiri, tanpa harus bergantung pada pengembang setiap kali ada informasi baru.
+
+**Cara membangunnya:**
+Website dibangun dari nol menggunakan Laravel 11, dengan database MySQL dan antarmuka Tailwind CSS. Sisi publik menampilkan profil desa dan struktur pemerintahan, manajemen agenda kegiatan desa, galeri foto, dan artikel berita. Sisi admin menyediakan panel untuk pengelolaan seluruh konten — profil, agenda, galeri, dan berita — sehingga perangkat desa bisa menambah, mengubah, dan menghapus konten sendiri. Struktur database dirancang dengan migration dan model yang scalable, supaya data desa bisa terus bertambah seiring berkembangnya konten dan kegiatan desa.
+
+**Hasilnya:**
+Desa Ciharashas kini punya portal publik yang menyajikan profil desa, agenda kegiatan, galeri foto, dan artikel berita dalam satu website. Perangkat desa bisa mengelola konten secara mandiri melalui panel admin, sehingga informasi desa bisa diperbarui kapan saja tanpa menunggu pihak lain. Proyek ini menunjukkan bagaimana website desa berbasis Laravel bisa menjadi sarana publikasi yang praktis bagi desa — bukan sekadar halaman profil, tetapi portal yang hidup dan terus diperbarui oleh perangkat desa sendiri.
+
+**Teknologi yang digunakan:**
+Laravel 11 untuk backend dan panel admin, MySQL untuk menyimpan data profil, agenda, galeri, dan berita desa, serta Tailwind CSS untuk antarmuka publik yang bersih dan mudah dibaca. Kombinasi ini membuat website tetap cepat, terstruktur, dan mudah dikembangkan jika desa menambah jenis konten atau fitur baru di kemudian hari.
+Website ini juga menjadi arsip kegiatan desa yang bisa dilihat kembali kapan saja oleh warga dan pengunjung.

@@ -7,11 +7,16 @@ link: ""
 github: ""
 ---
 
-This system was developed as a Kerja Praktek (internship) project for the Momoyo Franchise, Cianjur Region, covering 2 branches (Ciranjang & Sukaluyu).
+This system was developed as a Kerja Praktek (internship) project for the Momoyo Franchise, Cianjur Region, covering 2 branches (Ciranjang & Sukaluyu), from February to June 2026. Its goal is to provide a single web-based system for managing employee payroll integrated with performance evaluation, so that attendance, overtime, bonus, deduction, and performance data no longer live in separate places.
 
-**Key features:**
-- Role management: Owner, Manager, and Branch Head with distinct permissions
-- KPI system with 3 indicators: Attendance (auto-calculated), Discipline, and Sales Contribution
-- Automatic salary formula: Base Salary + Overtime Pay + Bonus − Deductions
-- Payroll & performance reporting module with PDF export (DomPDF)
-- Custom-designed login page with animation
+**The problem it solves:**
+A franchise with two branches needs a consistent way to calculate salaries and evaluate employee performance. Each branch has employees with different schedules, attendance, overtime, and sales contributions, while payroll and evaluation decisions still need to be overseen by the Owner. This system was designed for that need: one place for employee data, attendance, KPIs, salary calculation, and reports — with different access rights for each role.
+
+**How it was built:**
+The system was built with Laravel 11, MySQL, and Tailwind CSS. The role structure is tiered — Owner, Manager, and Branch Head — with distinct permissions using Laravel Gate, so each role only sees and changes the data it is responsible for. The KPI system was designed with 3 measurable indicators: Attendance (auto-calculated), Discipline, and Sales Contribution. Salary is calculated automatically with the formula Base Salary + Overtime Pay + Bonus − Deductions, based on the attendance and salary components recorded in the system. The payroll and performance reporting module includes PDF export using DomPDF, and the login page was designed with a custom look and animation.
+
+**The result:**
+The Owner, Manager, and Branch Heads now work in the same system for both branches. Salaries are calculated automatically from attendance, overtime, bonuses, and deductions, instead of being worked out one by one in separate places. Employee performance is recorded in a KPI system with three clear indicators, so evaluation no longer depends on scattered notes. Payroll and performance reports can be exported to PDF and shared for the franchise's administration. This system is a concrete example of how a Laravel web application can digitize a franchise's operational workflow — from recording attendance to payroll reports — in a single, centralized application.
+
+**Technologies used:**
+Laravel 11 for the backend and role management, MySQL for storing employee, attendance, KPI, and payroll data, and Tailwind CSS for a clean, easy-to-use interface. This combination keeps the system fast, well-structured, and easy to extend if the franchise adds branches or new requirements.

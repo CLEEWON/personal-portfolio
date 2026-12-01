@@ -53,9 +53,9 @@ export default function Experience({ dict }: ExperienceProps) {
                       <Building2 className="w-7 h-7 text-brand-text/50 group-hover:text-brand-purple transition-colors" />
                     </div>
                     <div>
-                      <h4 className="text-xl md:text-2xl font-black text-brand-text leading-tight mb-1">
+                      <h3 className="text-xl md:text-2xl font-black text-brand-text leading-tight mb-1">
                         {item.role}
-                      </h4>
+                      </h3>
                       <p className="text-base md:text-lg font-bold text-brand-purple">
                         {item.company}
                       </p>

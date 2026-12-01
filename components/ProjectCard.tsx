@@ -43,9 +43,16 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
   const title = data.title || "Proyek Tanpa Judul";
   const description = data.description || "";
-  const image =
+  // Frontmatter menyimpan image sebagai "images/..." (tanpa slash).
+  // Tanpa slash, path relatif ini rusak di /projects dan /projects/<slug>
+  // (menjadi /id/projects/images/...), jadi normalisasi ke path absolut.
+  // URL absolut (https://...) dibiarkan apa adanya.
+  const rawImage =
     data.image ||
     "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop";
+  const image = rawImage.startsWith("http") || rawImage.startsWith("/")
+    ? rawImage
+    : `/${rawImage}`;
   const tags = data.tags || [];
 
   return (

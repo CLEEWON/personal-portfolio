@@ -45,7 +45,16 @@ export default function ProjectDrawer({ isOpen, onClose, project, dict }: Projec
   
   const title = data.title || "Proyek Tanpa Judul";
   const description = data.description || "Deskripsi proyek belum ditambahkan.";
-  const image = data.image || "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800";
+  // Frontmatter menyimpan image sebagai "images/..." (tanpa slash).
+  // Tanpa slash, path relatif ini rusak di /projects dan /projects/<slug>,
+  // jadi normalisasi ke path absolut. URL absolut dibiarkan apa adanya.
+  const rawImage =
+    data.image ||
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800";
+  const image =
+    rawImage.startsWith("http") || rawImage.startsWith("/")
+      ? rawImage
+      : `/${rawImage}`;
   const tags = data.tags || [];
   const link = data.link;
   const github = data.github;

@@ -48,7 +48,7 @@ export default function Certificates({ dict }: CertificatesProps) {
               <div className="relative aspect-[4/3] rounded-[12px] overflow-hidden bg-brand-text/5 border border-brand-text/10 cursor-pointer transition-all duration-500 ease-out hover:scale-105 hover:z-10 hover:shadow-2xl hover:shadow-brand-mint/20 group-hover:opacity-50 hover:!opacity-100 transform-gpu">
                 
                 <img
-                  src={cert.img}
+                  src={cert.img.startsWith("/") ? cert.img : `/${cert.img}`}
                   alt={cert.alt}
                   loading="lazy"
                   decoding="async"

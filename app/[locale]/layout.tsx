@@ -33,14 +33,10 @@ export const metadata: Metadata = {
       "Aplikasi web fungsional dan user-centric: Laravel 11, Next.js, React, MySQL.",
     url: "/",
     siteName: "Charlee Kimlie - Portfolio",
-    images: [
-      {
-        url: "/images/hero1.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Charlee Kimlie - Fullstack Web Developer, Cianjur",
-      },
-    ],
+    // Gambar OG tidak lagi di-hardcode ke hero1.jpeg di sini:
+    // Next.js memakai app/[locale]/opengraph-image.tsx (1200x630,
+    // nama + role + foto) secara otomatis untuk halaman yang
+    // tidak punya OG image sendiri (homepage, listing, dll).
     locale: "id_ID",
     alternateLocale: ["en_US"],
     type: "website",
@@ -50,7 +46,6 @@ export const metadata: Metadata = {
     title: "Charlee Kimlie - Fullstack Web Developer",
     description:
       "Portfolio dan proyek fullstack: Laravel 11, Next.js, React, MySQL.",
-    images: ["/images/hero1.jpeg"],
   },
   robots: { index: true, follow: true },
 };

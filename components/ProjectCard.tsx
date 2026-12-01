@@ -61,6 +61,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <img
             src={image}
             alt={title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-brand-text/0 group-hover:bg-brand-amber/5 transition-colors duration-300 pointer-events-none" />
@@ -88,6 +90,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                     <img
                       src={getTechIcon(tag)}
                       alt={tag}
+                      loading="lazy"
+                      decoding="async"
                       className="w-3.5 h-3.5 object-contain"
                     />
                   )}

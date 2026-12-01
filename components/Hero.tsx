@@ -124,6 +124,7 @@ export default function Hero({ dict }: HeroProps) {
                 alt="Charlee"
                 fill
                 priority
+                sizes="(max-width: 768px) 100vw, 384px"
                 className="object-cover"
               />
 

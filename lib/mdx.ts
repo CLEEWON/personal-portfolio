@@ -8,6 +8,10 @@ export interface Project {
     title?: string;
     description?: string;
     tech?: string[];
+    // Key yang benar-benar dipakai di frontmatter MDX:
+    tags?: string[];
+    link?: string;
+    github?: string;
     color?: string;
     liveUrl?: string;
     githubUrl?: string;

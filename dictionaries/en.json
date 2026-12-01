@@ -94,6 +94,30 @@
       "sourceCode": "Source Code"
     }
   },
+  "services": {
+    "title": "Website Development",
+    "accent": "Services",
+    "subtitle": "Website development services in Cianjur, Indonesia — from company profile websites to custom web systems built with Laravel, Next.js, and MySQL.",
+    "list": [
+      {
+        "title": "Company Profile Websites",
+        "description": "Fast, responsive company and business websites in Cianjur that are easy to find on Google — complete with services, portfolio, and contact pages."
+      },
+      {
+        "title": "Payroll & HRIS Systems",
+        "description": "Employee payroll systems integrated with KPI evaluation, role management, and PDF reports — like the Momoyo HRIS system for 2 franchise branches in Cianjur."
+      },
+      {
+        "title": "Village Websites & Public Portals",
+        "description": "Village profile websites with a public portal, event agendas, galleries, and news articles, plus an admin panel — like the Ciharashas Village website built for a KKN program."
+      },
+      {
+        "title": "Custom Web Apps & POS",
+        "description": "Custom web applications for your business: POS and inventory systems, cloud file management, and password managers — built with Laravel 11, Next.js, and MySQL."
+      }
+    ],
+    "cta": "Have a project? Contact me"
+  },
   "contact": {
     "title": "Get In",
     "accent": "Touch",

@@ -52,11 +52,10 @@ export default function Hero({ dict }: HeroProps) {
 
           <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-tight text-brand-text">
             Charlee <span className="text-shimmer">Kimlie</span>.
+            <span className="block text-2xl md:text-3xl font-bold text-brand-text/90 mt-2">
+              {dict.role} — Cianjur, Indonesia
+            </span>
           </h1>
-
-          <p className="text-2xl font-bold text-brand-text/90">
-            {dict.role}
-          </p>
 
           <div className="flex gap-5 items-center text-brand-text/60">
             <MagneticButton strength={0.5}>
@@ -132,7 +131,7 @@ export default function Hero({ dict }: HeroProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
               <div className="absolute top-10 left-10 text-white">
-                <h2 className="text-3xl font-black tracking-tight">Charlee <span className="text-brand-purple">Kimlie</span></h2>
+                <p className="text-3xl font-black tracking-tight">Charlee <span className="text-brand-purple">Kimlie</span></p>
                 <p className="text-base font-bold text-white/80">Web Developer</p>
               </div>
 

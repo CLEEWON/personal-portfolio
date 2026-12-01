@@ -32,10 +32,43 @@ export async function generateMetadata({
     };
   }
 
+  const title = project.meta.title ?? slug;
+  const description = project.meta.description;
+  // Frontmatter menyimpan image sebagai "images/projects/..." (tanpa slash di depan),
+  // normalisasi ke "/images/..." supaya Next.js dan OG resolver dapat URL absolut yang benar.
+  const imagePath = project.meta.image
+    ? `/${project.meta.image.replace(/^\/+/, "")}`
+    : undefined;
+
   return {
-    title: `${project.meta.title ?? slug} — Charlee`,
-    description: project.meta.description,
+    title,
+    description,
     alternates: getAlternates(locale, `/projects/${slug}`),
+    openGraph: {
+      title,
+      description,
+      url: `/projects/${slug}`,
+      siteName: "Charlee Kimlie - Portfolio",
+      images: imagePath
+        ? [
+            {
+              url: imagePath,
+              width: 1200,
+              height: 630,
+              alt: title,
+            },
+          ]
+        : undefined,
+      locale: locale === "id" ? "id_ID" : "en_US",
+      alternateLocale: locale === "id" ? ["en_US"] : ["id_ID"],
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: imagePath ? [imagePath] : undefined,
+    },
   };
 }
 
@@ -57,8 +90,69 @@ export default async function ProjectDetailPage({
   const labels = dict?.projects?.drawer ?? {};
   const { meta, content } = project;
 
+  // Frontmatter MDX memakai key `tags` / `link` / `github`,
+  // sedangkan interface lama memakai `tech` / `liveUrl` / `githubUrl` —
+  // dukung keduanya supaya chip teknologi dan tombol Live/Source benar-benar tampil.
+  const tags: string[] = (meta as any).tags ?? meta.tech ?? [];
+  const liveUrl: string | undefined =
+    (meta as any).link ?? meta.liveUrl ?? undefined;
+  const githubUrl: string | undefined =
+    (meta as any).github ?? meta.githubUrl ?? undefined;
+  const imageUrl = meta.image
+    ? `https://charleesportfolio.vercel.app/${meta.image.replace(/^\/+/, "")}`
+    : undefined;
+  const projectUrl = `https://charleesportfolio.vercel.app/${locale}/projects/${slug}`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${projectUrl}#project`,
+        name: meta.title ?? slug,
+        description: meta.description,
+        url: projectUrl,
+        image: imageUrl,
+        inLanguage: locale,
+        author: {
+          "@type": "Person",
+          "@id": "https://charleesportfolio.vercel.app/#charlee",
+          name: "Charlee Kimlie",
+        },
+        about: tags,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: locale === "id" ? "Beranda" : "Home",
+            item: `https://charleesportfolio.vercel.app/${locale}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: locale === "id" ? "Proyek" : "Projects",
+            item: `https://charleesportfolio.vercel.app/${locale}/projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: meta.title ?? slug,
+            item: projectUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <article className="py-10 max-w-3xl mx-auto">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <h1 className="text-3xl md:text-5xl font-black tracking-tight mb-4">
         {meta.title}
       </h1>
@@ -76,11 +170,11 @@ export default async function ProjectDetailPage({
         <p className="text-brand-text/70 text-lg mb-6">{meta.description}</p>
       )}
 
-      {meta.tech && meta.tech.length > 0 && (
+      {tags.length > 0 && (
         <div className="mb-8">
           <p className="text-sm font-semibold mb-2">{labels.techStack}</p>
           <div className="flex flex-wrap gap-2">
-            {meta.tech.map((t: string) => (
+            {tags.map((t: string) => (
               <span
                 key={t}
                 className="px-3 py-1 rounded-full bg-brand-purple/10 text-brand-purple text-sm font-medium"
@@ -93,9 +187,9 @@ export default async function ProjectDetailPage({
       )}
 
       <div className="flex gap-4 mb-10">
-        {meta.liveUrl && (
+        {liveUrl && (
           <a
-            href={meta.liveUrl}
+            href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 rounded-lg bg-brand-purple text-white font-medium"
@@ -103,9 +197,9 @@ export default async function ProjectDetailPage({
             {labels.viewLive}
           </a>
         )}
-        {meta.githubUrl && (
+        {githubUrl && (
           <a
-            href={meta.githubUrl}
+            href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 rounded-lg border border-brand-purple text-brand-purple font-medium"

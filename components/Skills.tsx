@@ -123,10 +123,12 @@ function SkillCard({ skill }: { skill: { name: string; img: string } }) {
     <div className="group flex items-center gap-3 md:gap-4 px-6 md:px-8 py-4 md:py-5 bg-white/60 backdrop-blur-md border border-brand-text/10 rounded-[24px] shadow-sm hover:shadow-xl hover:scale-110 hover:-translate-y-2 hover:border-brand-purple/30 hover:bg-white transition-all duration-300 cursor-pointer">
       
       {/* PERBAIKAN 2: Grayscale dihapus, warna asli selalu tampil */}
-      <img 
-        src={skill.img} 
-        alt={skill.name} 
-        className="w-6 h-6 md:w-8 md:h-8 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300" 
+      <img
+        src={skill.img}
+        alt={skill.name}
+        loading="lazy"
+        decoding="async"
+        className="w-6 h-6 md:w-8 md:h-8 object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300"
       />
       
       {/* PERBAIKAN 3: Teks berubah warna saat di-hover */}

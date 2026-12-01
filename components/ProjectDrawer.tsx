@@ -84,6 +84,8 @@ export default function ProjectDrawer({ isOpen, onClose, project, dict }: Projec
               <img
                 src={image}
                 alt={title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -117,7 +119,7 @@ export default function ProjectDrawer({ isOpen, onClose, project, dict }: Projec
                           className="flex items-center gap-2 px-4 py-2 bg-brand-text/5 text-brand-text/80 text-sm font-bold rounded-full border border-brand-text/5 hover:bg-white hover:shadow-sm transition-all"
                         >
                           {iconUrl && (
-                            <img src={iconUrl} alt={tag} className="w-4 h-4 object-contain" />
+                            <img src={iconUrl} alt={tag} loading="lazy" decoding="async" className="w-4 h-4 object-contain" />
                           )}
                           {tag}
                         </span>

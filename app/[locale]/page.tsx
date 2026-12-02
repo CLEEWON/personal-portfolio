@@ -20,17 +20,21 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const titles: Record<Locale, string> = {
-    id: "Charlee — Web Developer | Portofolio & Proyek Fullstack",
-    en: "Charlee — Web Developer | Portfolio & Projects",
+    id: "Charlee Kimlie - Fullstack Web Developer di Cianjur | Portfolio Laravel & Next.js",
+    en: "Charlee Kimlie - Fullstack Web Developer in Cianjur | Laravel & Next.js Portfolio",
   };
 
   const descriptions: Record<Locale, string> = {
-    id: "Portofolio Charlee, Web Developer yang membangun aplikasi web fungsional, interaktif, dan user-centric dengan Laravel 11 & MySQL.",
-    en: "Portfolio of Charlee, a Web Developer building functional, interactive, and user-centric web applications with Laravel 11 & MySQL.",
+    id: "Portofolio Charlee Kimlie, Fullstack Web Developer di Cianjur, Indonesia. Membangun aplikasi web fungsional dan user-centric dengan Laravel 11, Next.js, React & MySQL - sistem payroll & HRIS, website desa, dan POS.",
+    en: "Portfolio of Charlee Kimlie, Fullstack Web Developer in Cianjur, Indonesia. Building functional, interactive, and user-centric web applications with Laravel 11, Next.js, React & MySQL - payroll & HRIS systems, village websites, and POS.",
   };
 
   return {
-    title: titles[locale],
+    // absolute: judul ini dipakai persis seperti tertulis, tanpa ditempeli
+    // template dari layout. Sebelumnya judul string di sini menimpa
+    // default layout (Fix 1) sehingga <title> live tetap judul lama
+    // tanpa nama "Kimlie" dan tanpa "Cianjur".
+    title: { absolute: titles[locale] },
     description: descriptions[locale],
     alternates: getAlternates(locale, ""),
   };

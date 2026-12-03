@@ -39,7 +39,12 @@
           "Mengembangkan sistem KPI dengan 3 indikator terukur: Kehadiran (otomatis), Kedisiplinan, dan Kontribusi Penjualan.",
           "Membuat modul laporan gaji dengan ekspor PDF menggunakan DomPDF."
         ],
-        "technologies": ["Laravel 11", "MySQL", "Tailwind CSS", "PostgreSQL"]
+        "technologies": [
+          "Laravel 11",
+          "MySQL",
+          "Tailwind CSS",
+          "PostgreSQL"
+        ]
       },
       {
         "company": "KKN Desa Ciharashas, Cianjur",
@@ -51,7 +56,11 @@
           "Mengembangkan modul publik & admin untuk profil desa, agenda kegiatan, galeri, dan artikel berita.",
           "Merancang migration dan model database untuk struktur data desa yang scalable."
         ],
-        "technologies": ["Laravel 11", "MySQL", "Tailwind CSS"]
+        "technologies": [
+          "Laravel 11",
+          "MySQL",
+          "Tailwind CSS"
+        ]
       },
       {
         "company": "Distro Block Label",
@@ -63,7 +72,12 @@
           "Mengimplementasikan update data real-time menggunakan AJAX untuk transaksi kasir.",
           "Merancang sistem autentikasi multi-role untuk memisahkan akses kasir dan admin."
         ],
-        "technologies": ["Laravel 11", "MySQL", "AJAX", "Tailwind CSS"]
+        "technologies": [
+          "Laravel 11",
+          "MySQL",
+          "AJAX",
+          "Tailwind CSS"
+        ]
       },
       {
         "company": "Tugas Akademik - Universitas Suryakancana",
@@ -75,7 +89,11 @@
           "Mengembangkan 'Forest Shadows', game stealth-puzzle dengan karakter rubah, menggunakan AI penjaga berbasis vision cone dan patroli waypoint A*.",
           "Membuat musik prosedural menggunakan Web Audio API untuk kedua game."
         ],
-        "technologies": ["JavaScript", "HTML5 Canvas", "Web Audio API"]
+        "technologies": [
+          "JavaScript",
+          "HTML5 Canvas",
+          "Web Audio API"
+        ]
       }
     ]
   },
@@ -98,22 +116,60 @@
     "title": "Jasa Pembuatan",
     "accent": "Website",
     "subtitle": "Jasa pembuatan website di Cianjur, Indonesia — dari website company profile sampai sistem web custom dengan Laravel, Next.js, dan MySQL.",
+    "priceNote": "Harga mulai dari — estimasi akhir menyesuaikan kebutuhan dan fitur yang dipilih.",
+    "ctaWhatsApp": "Pesan via WhatsApp",
     "list": [
       {
         "title": "Website Company Profile",
-        "description": "Website profil perusahaan dan bisnis di Cianjur yang cepat, responsif, dan mudah ditemukan di Google — lengkap dengan halaman layanan, portofolio, dan kontak."
+        "description": "Website profil perusahaan dan bisnis di Cianjur yang cepat, responsif, dan mudah ditemukan di Google — lengkap dengan halaman layanan, portofolio, dan kontak.",
+        "price": "Mulai dari Rp1,5 jt",
+        "features": [
+          "Desain responsif untuk HP & desktop",
+          "Halaman layanan, portofolio & kontak",
+          "SEO dasar supaya mudah ditemukan di Google",
+          "Bantuan setup domain & hosting"
+        ],
+        "timeline": "Estimasi pengerjaan: 1–2 minggu",
+        "revisions": "Termasuk 2x revisi desain"
       },
       {
         "title": "Sistem Payroll & HRIS",
-        "description": "Sistem penggajian karyawan yang terintegrasi dengan evaluasi KPI, manajemen role, dan laporan PDF — seperti sistem Momoyo HRIS untuk 2 cabang franchise di Cianjur."
+        "description": "Sistem penggajian karyawan yang terintegrasi dengan evaluasi KPI, manajemen role, dan laporan PDF — seperti sistem Momoyo HRIS untuk 2 cabang franchise di Cianjur.",
+        "price": "Mulai dari Rp8 jt",
+        "features": [
+          "Hitung gaji pokok, lembur & bonus otomatis",
+          "Penilaian KPI karyawan",
+          "Role Owner, Manager & Kepala Cabang",
+          "Laporan PDF siap cetak"
+        ],
+        "timeline": "Estimasi pengerjaan: 1–2 bulan",
+        "revisions": "Revisi selama pengerjaan"
       },
       {
         "title": "Website Desa & Portal Publik",
-        "description": "Website profil desa dengan portal publik, agenda kegiatan, galeri, dan artikel berita, plus panel admin — seperti website Desa Ciharashas untuk program KKN."
+        "description": "Website profil desa dengan portal publik, agenda kegiatan, galeri, dan artikel berita, plus panel admin — seperti website Desa Ciharashas untuk program KKN.",
+        "price": "Mulai dari Rp3,5 jt",
+        "features": [
+          "Portal publik, agenda & pengumuman",
+          "Galeri foto & artikel berita",
+          "Panel admin untuk pengelola desa",
+          "Tampilan responsif & mudah diakses warga"
+        ],
+        "timeline": "Estimasi pengerjaan: 2–3 minggu",
+        "revisions": "Termasuk 2x revisi desain"
       },
       {
         "title": "Aplikasi Web & POS Custom",
-        "description": "Aplikasi web custom sesuai kebutuhan bisnis: sistem POS dan inventory, serta manajemen file cloud — dibangun dengan Laravel 11, Next.js, dan MySQL."
+        "description": "Aplikasi web custom sesuai kebutuhan bisnis: sistem POS dan inventory, serta manajemen file cloud — dibangun dengan Laravel 11, Next.js, dan MySQL.",
+        "price": "Mulai dari Rp5 jt",
+        "features": [
+          "Sistem kasir (POS) & inventory",
+          "Manajemen file cloud",
+          "Fitur custom sesuai kebutuhan bisnis",
+          "Login & hak akses pengguna"
+        ],
+        "timeline": "Estimasi pengerjaan: 3–4 minggu",
+        "revisions": "Revisi selama pengerjaan"
       }
     ],
     "cta": "Punya proyek? Hubungi saya"

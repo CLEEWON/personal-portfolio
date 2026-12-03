@@ -25,9 +25,10 @@ interface ProjectDrawerProps {
   onClose: () => void;
   project: any | null;
   dict: any;
+  locale: string;
 }
 
-export default function ProjectDrawer({ isOpen, onClose, project, dict }: ProjectDrawerProps) {
+export default function ProjectDrawer({ isOpen, onClose, project, dict, locale }: ProjectDrawerProps) {
   // Mengunci scroll layar utama saat laci terbuka
   useEffect(() => {
     if (isOpen) {
@@ -58,6 +59,7 @@ export default function ProjectDrawer({ isOpen, onClose, project, dict }: Projec
   const tags = data.tags || [];
   const link = data.link;
   const github = data.github;
+  const slug = (project as any)?.slug;
 
   return (
     <AnimatePresence>
@@ -140,6 +142,15 @@ export default function ProjectDrawer({ isOpen, onClose, project, dict }: Projec
 
               {/* Area Tombol Footer */}
               <div className="mt-auto pt-8 border-t border-brand-text/5 flex flex-wrap gap-4">
+                {/* Tautan ke halaman detail proyek (Fix 24: internal link) */}
+                {slug && (
+                  <a
+                    href={`/${locale}/projects/${slug}`}
+                    className="flex-1 inline-flex justify-center items-center gap-2 px-6 py-4 bg-brand-text text-white font-black rounded-2xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all"
+                  >
+                    {locale === "id" ? "Lihat Studi Kasus" : "View Case Study"}
+                  </a>
+                )}
                 {link && (
                   <a
                     href={link}

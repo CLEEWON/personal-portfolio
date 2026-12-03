@@ -1,0 +1,42 @@
+---
+title: "Membangun Sistem Payroll dengan Laravel: Studi Kasus Momoyo HRIS"
+description: "Bagaimana sistem payroll terintegrasi KPI dibangun dengan Laravel 11 untuk franchise Momoyo di Cianjur: role bertingkat, rumus gaji otomatis, dan laporan PDF untuk 2 cabang."
+date: "2026-12-04"
+tags: ["Laravel", "MySQL", "Payroll", "HRIS"]
+---
+
+Menghitung gaji karyawan terdengar sederhana: gaji pokok, tambah lembur dan bonus, kurangi potongan. Tapi begitu usahanya punya dua cabang dengan jadwal, kehadiran, dan kontribusi penjualan yang berbeda-beda — dan setiap keputusan gaji harus tetap bisa diawasi pemiliknya — spreadsheet dan catatan terpisah cepat sekali tidak cukup.
+
+Artikel ini menceritakan bagaimana saya membangun Momoyo HRIS, sistem informasi kepegawaian berbasis web untuk Franchise Momoyo Wilayah Cianjur, sebagai proyek Kerja Praktek pada Februari sampai Juni 2026. Sistem ini mengelola penggajian karyawan yang terintegrasi dengan evaluasi kinerja (KPI) untuk 2 cabang: Ciranjang dan Sukaluyu.
+
+## Masalahnya: data tersebar di mana-mana
+
+Sebelum ada sistem ini, data kehadiran, lembur, bonus, potongan, dan penilaian kinerja tidak tinggal di satu tempat. Setiap cabang punya karyawan dengan jadwal dan kontribusi yang berbeda, sementara Owner tetap harus mengawasi keputusan penggajian dan evaluasi di kedua cabang.
+
+Kebutuhan intinya jelas: satu tempat untuk data karyawan, kehadiran, KPI, perhitungan gaji, dan laporan — dengan hak akses yang berbeda untuk setiap peran. Bukan sekadar aplikasi hitung gaji, tapi satu alur kerja operasional yang terpusat.
+
+## Perancangan: mulai dari peran, bukan dari fitur
+
+Keputusan perancangan pertama adalah soal peran. Sistem ini dipakai tiga peran dengan tanggung jawab berbeda: Owner, Manager, dan Kepala Cabang. Karena itu struktur role dibuat bertingkat, dengan hak akses yang berbeda menggunakan Laravel Gate — setiap peran hanya melihat dan mengubah data yang memang menjadi tanggung jawabnya.
+
+Keputusan kedua adalah soal KPI. Penilaian kinerja tidak bisa mengandalkan kesan; ia harus terukur. Sistem KPI dirancang dengan tiga indikator: Kehadiran yang dihitung otomatis dari data absensi, Kedisiplinan, dan Kontribusi Penjualan. Tiga indikator ini yang kemudian menjadi dasar evaluasi, bukan catatan yang tersebar.
+
+Keputusan ketiga adalah rumus gaji itu sendiri. Gaji dihitung otomatis dengan rumus Gaji Pokok + Upah Lembur + Bonus − Potongan, berdasarkan data kehadiran dan komponen gaji yang tercatat di sistem. Tidak ada lagi perhitungan satu per satu secara terpisah.
+
+## Membangunnya dengan Laravel 11
+
+Sistem dibangun dengan Laravel 11, MySQL, dan Tailwind CSS. Laravel menangani backend dan manajemen role, MySQL menyimpan data karyawan, kehadiran, KPI, dan penggajian, sementara Tailwind CSS dipakai untuk antarmuka yang rapi dan mudah digunakan.
+
+Dua bagian yang paling menentukan adalah modul perhitungan gaji otomatis dan modul laporan. Laporan gaji dan kinerja dilengkapi ekspor PDF menggunakan DomPDF, sehingga hasilnya bisa dibagikan untuk keperluan administrasi franchise. Halaman login dibuat dengan desain custom dan animasi, karena halaman pertama yang dilihat pengguna ikut menentukan kepercayaan terhadap sistem.
+
+Kombinasi ini membuat sistem tetap cepat, terstruktur, dan mudah dikembangkan lebih lanjut — misalnya jika franchise menambah cabang atau kebutuhan baru.
+
+## Hasilnya
+
+Setelah sistem berjalan, Owner, Manager, dan Kepala Cabang bekerja dalam satu sistem yang sama untuk dua cabang. Gaji dihitung otomatis dari kehadiran, lembur, bonus, dan potongan. Penilaian kinerja karyawan tercatat dalam sistem KPI dengan tiga indikator yang jelas, sehingga evaluasi tidak lagi bergantung pada catatan yang tersebar. Laporan gaji dan kinerja bisa diekspor ke PDF dan dibagikan untuk keperluan administrasi.
+
+Bagi saya, proyek ini menjadi contoh nyata bagaimana aplikasi web Laravel bisa mendigitalisasi alur kerja operasional sebuah franchise — dari pencatatan kehadiran sampai laporan gaji — dalam satu aplikasi yang terpusat.
+
+Pelajaran terbesarnya: mulailah dari alur kerja nyata — siapa yang memakai, data apa yang mereka butuhkan, dan keputusan apa yang harus diawasi — baru kemudian memilih teknologi. Laravel, MySQL, dan Tailwind hanyalah alat; yang membuat sistem ini berguna adalah perancangan yang mengikuti cara franchise itu bekerja.
+
+Studi kasus lengkap proyek ini, termasuk teknologi yang dipakai, bisa dibaca di [halaman proyek Momoyo HRIS](/id/projects/momoyo).

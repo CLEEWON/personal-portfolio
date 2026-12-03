@@ -15,32 +15,46 @@ export default function Navbar({ locale }: NavbarProps) {
   const isClickScrolling = useRef(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Fix 26: ganti IntersectionObserver dengan hitungan posisi scroll.
+  // Observer lama memakai band 20%-50% viewport, jadi highlight baru
+  // berpindah saat judul section mencapai tengah layar — terasa telat,
+  // dan di viewport pendek (HP) section tinggi tidak pernah terdeteksi
+  // dengan benar. Sekarang section aktif = section terakhir yang bagian
+  // atasnya sudah melewati garis 25% tinggi viewport, jadi highlight
+  // berpindah tidak lama setelah judul section muncul.
   useEffect(() => {
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
+    const sections = ["home", "about", "experience", "projects", "contact"];
+    let ticking = false;
+
+    const updateActiveSection = () => {
+      ticking = false;
       if (isClickScrolling.current) return;
 
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+      const line = window.innerHeight * 0.25;
+      let current = sections[0];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) {
+          current = id;
         }
-      });
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
     };
 
-    const observer = new IntersectionObserver(handleIntersection, {
-      root: null,
-      rootMargin: "-20% 0px -50% 0px", 
-      threshold: 0,
-    });
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateActiveSection);
+      }
+    };
 
-    // PERBAIKAN 1: Tambahkan "contact" ke dalam array untuk deteksi scroll
-    const sections = ["home", "about", "experience", "projects", "contact"];
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);

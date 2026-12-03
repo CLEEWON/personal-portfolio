@@ -29,7 +29,7 @@ export default function Navbar({ locale }: NavbarProps) {
     const observer = new IntersectionObserver(handleIntersection, {
       root: null,
       rootMargin: "-20% 0px -50% 0px", 
-      threshold: 0.1,
+      threshold: 0,
     });
 
     // PERBAIKAN 1: Tambahkan "contact" ke dalam array untuk deteksi scroll

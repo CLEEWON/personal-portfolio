@@ -136,3 +136,62 @@ export function getProjectBySlug(
     content,
   };
 }
+
+// ---- Blog ----
+export interface Post {
+  slug: string;
+  meta: {
+    title?: string;
+    description?: string;
+    date?: string;
+    tags?: string[];
+  };
+  content: string;
+}
+
+function getBlogDirectory(locale: string): string {
+  return path.join(process.cwd(), "content", locale, "blog");
+}
+
+export function getAllPosts(locale: string = "id"): Post[] {
+  const dir = getBlogDirectory(locale);
+  if (!fs.existsSync(dir)) {
+    return [];
+  }
+
+  return fs
+    .readdirSync(dir)
+    .filter((filename) => filename.endsWith(".mdx"))
+    .map((filename) => {
+      const slug = filename.replace(".mdx", "");
+      const filePath = path.join(dir, filename);
+      const fileContent = fs.readFileSync(filePath, "utf-8");
+      const { data, content } = parseMDX(fileContent);
+      return { slug, meta: data, content };
+    })
+    .sort((a, b) => (b.meta.date ?? "").localeCompare(a.meta.date ?? ""));
+}
+
+export function getPostSlugs(locale: string = "id"): string[] {
+  const dir = getBlogDirectory(locale);
+  if (!fs.existsSync(dir)) {
+    return [];
+  }
+  return fs
+    .readdirSync(dir)
+    .filter((filename) => filename.endsWith(".mdx"))
+    .map((filename) => filename.replace(".mdx", ""));
+}
+
+export function getPostBySlug(
+  slug: string,
+  locale: string = "id"
+): Post | null {
+  const filePath = path.join(getBlogDirectory(locale), `${slug}.mdx`);
+  if (!fs.existsSync(filePath)) {
+    return null;
+  }
+  const fileContent = fs.readFileSync(filePath, "utf-8");
+  const { data, content } = parseMDX(fileContent);
+  return { slug, meta: data, content };
+}

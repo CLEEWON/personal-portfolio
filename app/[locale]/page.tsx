@@ -20,13 +20,13 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const titles: Record<Locale, string> = {
-    id: "Charlee Kimlie - Fullstack Web Developer di Cianjur | Portfolio Laravel & Next.js",
-    en: "Charlee Kimlie - Fullstack Web Developer in Cianjur | Laravel & Next.js Portfolio",
+    id: "Charlee Kimlie - Fullstack Web Developer di Cianjur",
+    en: "Charlee Kimlie - Fullstack Web Developer in Cianjur",
   };
 
   const descriptions: Record<Locale, string> = {
-    id: "Portofolio Charlee Kimlie, Fullstack Web Developer di Cianjur, Indonesia. Membangun aplikasi web fungsional dan user-centric dengan Laravel 11, Next.js, React & MySQL - sistem payroll & HRIS, website desa, dan POS.",
-    en: "Portfolio of Charlee Kimlie, Fullstack Web Developer in Cianjur, Indonesia. Building functional, interactive, and user-centric web applications with Laravel 11, Next.js, React & MySQL - payroll & HRIS systems, village websites, and POS.",
+    id: "Portofolio Charlee Kimlie, Fullstack Web Developer di Cianjur. Membangun aplikasi web dengan Laravel 11, Next.js & React — payroll & HRIS, website desa, dan POS.",
+    en: "Portfolio of Charlee Kimlie, Fullstack Web Developer in Cianjur. Building web apps with Laravel 11, Next.js & React — payroll & HRIS, village websites, and POS.",
   };
 
   return {

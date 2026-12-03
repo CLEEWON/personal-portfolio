@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getProjectSlugs } from "@/lib/mdx";
+import { getProjectSlugs, getPostSlugs } from "@/lib/mdx";
 
 const baseUrl = "https://charleesportfolio.vercel.app";
 const locales = ["id", "en"] as const;
 
 // Halaman statis yang beneran punya route sendiri
-const staticRoutes = ["", "/projects"];
+const staticRoutes = ["", "/projects", "/blog"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
@@ -27,6 +27,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const slug of slugs) {
       entries.push({
         url: `${baseUrl}/${locale}/projects/${slug}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      });
+    }
+
+    // Artikel blog: slug ditarik otomatis dari folder content/<locale>/blog/
+    const postSlugs = getPostSlugs(locale);
+    for (const slug of postSlugs) {
+      entries.push({
+        url: `${baseUrl}/${locale}/blog/${slug}`,
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.7,

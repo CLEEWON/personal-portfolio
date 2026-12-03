@@ -8,6 +8,7 @@ import { Locale } from "@/lib/dictionary";
 import MusicPlayer from "@/components/MusicPlayer";
 import JsonLd from "@/components/JsonLd";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/react";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -78,6 +79,7 @@ export default async function RootLayout({
           {children}
         </main>
         <GoogleAnalytics gaId="G-6QE3L695P3" />
+        <Analytics />
       </body>
     </html>
   );

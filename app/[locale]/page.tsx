@@ -66,7 +66,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
       {/* 6. Projects Section */}
       {/* Kita passing dict khusus proyek dan array data projects-nya */}
-      {dict?.projects && <Projects dict={dict.projects} projects={projects} />}
+      {dict?.projects && <Projects dict={dict.projects} projects={projects} locale={locale} />}
 
       {/* 7. Services Section */}
       {dict?.services && <Services dict={dict.services} />}
@@ -79,3 +79,4 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
     </div>
   );
 }
+

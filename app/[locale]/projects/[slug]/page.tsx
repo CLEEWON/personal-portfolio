@@ -160,6 +160,14 @@ export default async function ProjectDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {/* Tautan kembali ke daftar proyek (Fix 24: internal link) */}
+      <a
+        href={`/${locale}/projects`}
+        className="inline-flex items-center gap-2 mb-8 font-bold text-brand-text/60 hover:text-brand-amber transition-colors"
+      >
+        ← {locale === "id" ? "Kembali ke Semua Proyek" : "Back to All Projects"}
+      </a>
+
       <h1 className="text-3xl md:text-5xl font-black tracking-tight mb-4">
         {meta.title}
       </h1>
@@ -223,6 +231,17 @@ export default async function ProjectDetailPage({
       <div className="prose prose-invert whitespace-pre-wrap text-brand-text/80">
         {content}
       </div>
+
+      {/* Tautan kembali ke daftar proyek (Fix 24: internal link) */}
+      <div className="mt-12 pt-8 border-t border-brand-text/10">
+        <a
+          href={`/${locale}/projects`}
+          className="inline-flex items-center gap-2 font-bold text-brand-text/60 hover:text-brand-amber transition-colors"
+        >
+          ← {locale === "id" ? "Kembali ke Semua Proyek" : "Back to All Projects"}
+        </a>
+      </div>
     </article>
   );
 }
+

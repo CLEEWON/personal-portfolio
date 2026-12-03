@@ -2,6 +2,7 @@ import { getAllProjects } from "@/lib/mdx";
 import ProjectCard from "@/components/ProjectCard";
 import { getDictionary } from "@/lib/dictionary";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getAlternates, type Locale } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -49,7 +50,15 @@ export default async function ProjectsPage({
       
       <div className="grid md:grid-cols-2 gap-6">
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} />
+          // Fix 24: kartu dibungkus <Link> supaya halaman detail proyek
+          // bisa dijangkau lewat tautan internal (sebelumnya tidak bisa diklik).
+          <Link
+            key={project.slug}
+            href={`/${locale}/projects/${project.slug}`}
+            className="block h-full"
+          >
+            <ProjectCard project={project} index={index} />
+          </Link>
         ))}
       </div>
     </div>

@@ -10,9 +10,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 interface ProjectsProps {
   dict: any;
   projects: any[];
+  locale: string;
 }
 
-export default function Projects({ dict, projects }: ProjectsProps) {
+export default function Projects({ dict, projects, locale }: ProjectsProps) {
   // State untuk melacak proyek mana yang sedang dipilih (null = laci tertutup)
   const [selectedProject, setSelectedProject] = useState<any | null>(null);
 
@@ -101,6 +102,16 @@ export default function Projects({ dict, projects }: ProjectsProps) {
             </div>
           </div>
         </motion.div>
+
+        {/* Tautan ke halaman daftar proyek (Fix 24: internal link ke /projects) */}
+        <div className="text-center pb-10">
+          <a
+            href={`/${locale}/projects`}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-brand-text/15 font-bold text-brand-text hover:bg-brand-text/5 hover:text-brand-amber transition-colors"
+          >
+            {locale === "id" ? "Lihat Semua Proyek" : "View All Projects"} →
+          </a>
+        </div>
       </div>
 
       {/* Komponen Laci (Drawer) */}
@@ -108,7 +119,8 @@ export default function Projects({ dict, projects }: ProjectsProps) {
         isOpen={!!selectedProject} 
         onClose={() => setSelectedProject(null)} 
         project={selectedProject} 
-        dict={dict.drawer} 
+        dict={dict.drawer}
+        locale={locale}
       />
     </section>
   );

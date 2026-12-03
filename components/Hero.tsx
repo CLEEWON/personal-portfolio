@@ -121,7 +121,7 @@ export default function Hero({ dict }: HeroProps) {
               {/* PERBAIKAN 1: Hapus 'opacity-80' dan 'mix-blend-overlay' agar foto tampil 100% natural */}
               <Image
                 src="/images/hero1.jpeg"
-                alt="Charlee"
+                alt="Charlee Kimlie, Fullstack Web Developer di Cianjur"
                 fill
                 priority
                 className="object-cover"

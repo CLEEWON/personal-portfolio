@@ -1,0 +1,42 @@
+---
+title: "Building a Payroll System with Laravel: The Momoyo HRIS Case Study"
+description: "How a KPI-integrated payroll system was built with Laravel 11 for the Momoyo franchise in Cianjur: tiered roles, automatic salary calculation, and PDF reports across 2 branches."
+date: "2026-12-04"
+tags: ["Laravel", "MySQL", "Payroll", "HRIS"]
+---
+
+Calculating employee salaries sounds simple: base salary, plus overtime and bonuses, minus deductions. But once a business has two branches with different schedules, attendance, and sales contributions — and every payroll decision still has to be overseen by the owner — spreadsheets and scattered notes quickly stop being enough.
+
+This article tells the story of how I built Momoyo HRIS, a web-based HR information system for the Momoyo Franchise in the Cianjur Region, as a Kerja Praktek (internship) project from February to June 2026. The system manages employee payroll integrated with KPI-based performance evaluation for 2 branches: Ciranjang and Sukaluyu.
+
+## The problem: data scattered everywhere
+
+Before this system existed, attendance, overtime, bonus, deduction, and performance data did not live in one place. Each branch had employees with different schedules and contributions, while the Owner still had to oversee payroll and evaluation decisions across both branches.
+
+The core need was clear: one place for employee data, attendance, KPIs, salary calculation, and reports — with different access rights for each role. Not just a salary calculator, but one centralized operational workflow.
+
+## Design: start from roles, not features
+
+The first design decision was about roles. The system is used by three roles with different responsibilities: Owner, Manager, and Branch Head. So the role structure was built in tiers, with distinct permissions using Laravel Gate — each role only sees and changes the data it is responsible for.
+
+The second decision was about KPIs. Performance evaluation cannot rely on impressions; it has to be measurable. The KPI system was designed with three indicators: Attendance, calculated automatically from attendance records; Discipline; and Sales Contribution. These three indicators became the basis of evaluation, instead of scattered notes.
+
+The third decision was the salary formula itself. Salaries are calculated automatically with the formula Base Salary + Overtime Pay + Bonus − Deductions, based on the attendance and salary components recorded in the system. No more working salaries out one by one in separate places.
+
+## Building it with Laravel 11
+
+The system was built with Laravel 11, MySQL, and Tailwind CSS. Laravel handles the backend and role management, MySQL stores employee, attendance, KPI, and payroll data, and Tailwind CSS provides a clean, easy-to-use interface.
+
+The two parts that mattered most were the automatic salary calculation module and the reporting module. Payroll and performance reports include PDF export using DomPDF, so the results can be shared for the franchise's administration. The login page was designed with a custom look and animation, because the first page users see shapes their trust in the system.
+
+This combination keeps the system fast, well-structured, and easy to extend — for example, if the franchise adds branches or new requirements.
+
+## The result
+
+Once the system was running, the Owner, Manager, and Branch Heads worked in the same system for both branches. Salaries are calculated automatically from attendance, overtime, bonuses, and deductions. Employee performance is recorded in a KPI system with three clear indicators, so evaluation no longer depends on scattered notes. Payroll and performance reports can be exported to PDF and shared for the franchise's administration.
+
+For me, this project is a concrete example of how a Laravel web application can digitize a franchise's operational workflow — from recording attendance to payroll reports — in a single, centralized application.
+
+The biggest lesson: start from the real workflow — who uses it, what data they need, and which decisions must be overseen — and only then choose the technology. Laravel, MySQL, and Tailwind are just tools; what makes this system useful is a design that follows how the franchise actually works.
+
+You can read the full case study of this project, including the technologies used, on the [Momoyo HRIS project page](/en/projects/momoyo).

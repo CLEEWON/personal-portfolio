@@ -30,13 +30,27 @@ export default function Navbar({ locale }: NavbarProps) {
       ticking = false;
       if (isClickScrolling.current) return;
 
-      const line = window.innerHeight * 0.25;
+      // Garis deteksi di 70% tinggi viewport: section baru terdeteksi
+      // tidak lama setelah judulnya muncul di bawah layar. (Fix 26 memakai
+      // 0.25 — itu justru lebih telat dari observer lama, karena garis
+      // yang lebih dekat ke atas layar baru dilewati setelah scroll lebih
+      // jauh — dan section Kontak tidak pernah terdeteksi karena bagian
+      // atasnya tidak pernah mencapai garis 25% di ujung halaman.)
+      const line = window.innerHeight * 0.7;
       let current = sections[0];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) {
           current = id;
         }
+      }
+      // Pengaman: kalau sudah mentok di ujung halaman, section terakhir
+      // (Kontak) yang aktif, apa pun posisi garisnya.
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      ) {
+        current = sections[sections.length - 1];
       }
       setActiveSection((prev) => (prev === current ? prev : current));
     };

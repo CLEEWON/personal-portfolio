@@ -1,7 +1,7 @@
 import { getAllPosts } from "@/lib/mdx";
 import type { Metadata } from "next";
 import { getAlternates, type Locale } from "@/lib/seo";
-import Link from "next/link";
+import BlogSearch from "@/components/BlogSearch";
 
 export async function generateMetadata({
   params,
@@ -17,7 +17,10 @@ export async function generateMetadata({
   return {
     title: "Blog",
     description,
-    alternates: getAlternates(locale, "/blog"),
+    alternates: {
+      ...getAlternates(locale, "/blog"),
+      types: { "application/rss+xml": "/feed.xml" },
+    },
     openGraph: {
       title: "Blog | Charlee Kimlie - Web Developer",
       description,
@@ -77,46 +80,33 @@ export default async function BlogPage({
       <h1 className="text-3xl md:text-5xl font-black tracking-tight mb-4">
         Blog
       </h1>
-      <p className="text-brand-text/70 text-lg mb-10">
+      <p className="text-brand-text/70 text-lg mb-4">
         {locale === "id"
           ? "Artikel dan catatan tentang membangun aplikasi web — dari studi kasus proyek nyata."
           : "Articles and notes on building web applications — from real project case studies."}
       </p>
+      <a
+        href="/feed.xml"
+        className="inline-block mb-10 text-sm font-bold text-brand-purple hover:underline"
+      >
+        {locale === "id" ? "Ikuti via RSS →" : "Follow via RSS →"}
+      </a>
 
       {posts.length === 0 ? (
         <p className="text-brand-text/60">
           {locale === "id" ? "Belum ada artikel." : "No articles yet."}
         </p>
       ) : (
-        <ul className="space-y-8">
-          {posts.map((post) => (
-            <li
-              key={post.slug}
-              className="border-b border-brand-text/10 pb-8"
-            >
-              <p className="text-sm text-brand-text/50 mb-2">
-                {formatDate(post.meta.date)}
-              </p>
-              <Link
-                href={`/${locale}/blog/${post.slug}`}
-                className="text-2xl font-bold hover:text-brand-purple transition-colors"
-              >
-                {post.meta.title ?? post.slug}
-              </Link>
-              {post.meta.description && (
-                <p className="text-brand-text/70 mt-2">
-                  {post.meta.description}
-                </p>
-              )}
-              <Link
-                href={`/${locale}/blog/${post.slug}`}
-                className="inline-block mt-3 font-bold text-brand-purple hover:underline"
-              >
-                {locale === "id" ? "Baca Selengkapnya →" : "Read More →"}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <BlogSearch
+          locale={locale}
+          posts={posts.map((post) => ({
+            slug: post.slug,
+            title: post.meta.title ?? post.slug,
+            description: post.meta.description,
+            dateLabel: formatDate(post.meta.date),
+            tags: post.meta.tags ?? [],
+          }))}
+        />
       )}
     </div>
   );

@@ -69,7 +69,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       {dict?.projects && <Projects dict={dict.projects} projects={projects} locale={locale} />}
 
       {/* 7. Services Section */}
-      {dict?.services && <Services dict={dict.services} />}
+      {dict?.services && <Services dict={dict.services} locale={locale} />}
 
       {/* 8. FAQ Section */}
       {dict?.faq && <Faq dict={dict.faq} />}

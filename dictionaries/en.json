@@ -39,7 +39,12 @@
           "Developed a KPI system with 3 measurable indicators: Attendance (auto-calculated), Discipline, and Sales Contribution.",
           "Built a payroll reporting module with PDF export using DomPDF."
         ],
-        "technologies": ["Laravel 11", "MySQL", "Tailwind CSS", "DomPDF"]
+        "technologies": [
+          "Laravel 11",
+          "MySQL",
+          "Tailwind CSS",
+          "DomPDF"
+        ]
       },
       {
         "company": "Ciharashas Village Community Service (KKN)",
@@ -51,7 +56,11 @@
           "Developed public and admin modules for village profiles, event agendas, galleries, and news articles.",
           "Designed scalable database migrations and models for village data structures."
         ],
-        "technologies": ["Laravel 11", "MySQL", "Tailwind CSS"]
+        "technologies": [
+          "Laravel 11",
+          "MySQL",
+          "Tailwind CSS"
+        ]
       },
       {
         "company": "Distro Block Label",
@@ -63,7 +72,12 @@
           "Implemented real-time data updates with AJAX for cashier transactions.",
           "Designed a multi-role authentication system to separate cashier and admin access."
         ],
-        "technologies": ["Laravel 11", "MySQL", "AJAX", "Tailwind CSS"]
+        "technologies": [
+          "Laravel 11",
+          "MySQL",
+          "AJAX",
+          "Tailwind CSS"
+        ]
       },
       {
         "company": "Academic Project - Universitas Suryakancana",
@@ -75,7 +89,11 @@
           "Developed 'Forest Shadows', a stealth-puzzle game with a fox protagonist, using vision-cone based guard AI and A* waypoint patrol.",
           "Composed procedural game music using the Web Audio API for both titles."
         ],
-        "technologies": ["JavaScript", "HTML5 Canvas", "Web Audio API"]
+        "technologies": [
+          "JavaScript",
+          "HTML5 Canvas",
+          "Web Audio API"
+        ]
       }
     ]
   },
@@ -98,22 +116,60 @@
     "title": "Website Development",
     "accent": "Services",
     "subtitle": "Website development services in Cianjur, Indonesia — from company profile websites to custom web systems built with Laravel, Next.js, and MySQL.",
+    "priceNote": "Starting prices — the final estimate depends on your needs and the features you choose.",
+    "ctaWhatsApp": "Order via WhatsApp",
     "list": [
       {
         "title": "Company Profile Websites",
-        "description": "Fast, responsive company and business websites in Cianjur that are easy to find on Google — complete with services, portfolio, and contact pages."
+        "description": "Fast, responsive company and business websites in Cianjur that are easy to find on Google — complete with services, portfolio, and contact pages.",
+        "price": "From Rp1.5m",
+        "features": [
+          "Responsive design for mobile & desktop",
+          "Services, portfolio & contact pages",
+          "Basic SEO to be found on Google",
+          "Help setting up domain & hosting"
+        ],
+        "timeline": "Estimated timeline: 1–2 weeks",
+        "revisions": "Includes 2 design revisions"
       },
       {
         "title": "Payroll & HRIS Systems",
-        "description": "Employee payroll systems integrated with KPI evaluation, role management, and PDF reports — like the Momoyo HRIS system for 2 franchise branches in Cianjur."
+        "description": "Employee payroll systems integrated with KPI evaluation, role management, and PDF reports — like the Momoyo HRIS system for 2 franchise branches in Cianjur.",
+        "price": "From Rp8m",
+        "features": [
+          "Automatic base salary, overtime & bonus calculation",
+          "Employee KPI evaluation",
+          "Owner, Manager & Branch Head roles",
+          "Printable PDF reports"
+        ],
+        "timeline": "Estimated timeline: 1–2 months",
+        "revisions": "Revisions during development"
       },
       {
         "title": "Village Websites & Public Portals",
-        "description": "Village profile websites with a public portal, event agendas, galleries, and news articles, plus an admin panel — like the Ciharashas Village website built for a KKN program."
+        "description": "Village profile websites with a public portal, event agendas, galleries, and news articles, plus an admin panel — like the Ciharashas Village website built for a KKN program.",
+        "price": "From Rp3.5m",
+        "features": [
+          "Public portal, agenda & announcements",
+          "Photo gallery & news articles",
+          "Admin panel for village staff",
+          "Responsive and easy for residents to use"
+        ],
+        "timeline": "Estimated timeline: 2–3 weeks",
+        "revisions": "Includes 2 design revisions"
       },
       {
         "title": "Custom Web Apps & POS",
-        "description": "Custom web applications for your business: POS and inventory systems and cloud file management — built with Laravel 11, Next.js, and MySQL."
+        "description": "Custom web applications for your business: POS and inventory systems and cloud file management — built with Laravel 11, Next.js, and MySQL.",
+        "price": "From Rp5m",
+        "features": [
+          "POS & inventory system",
+          "Cloud file management",
+          "Custom features for your business",
+          "Login & user access control"
+        ],
+        "timeline": "Estimated timeline: 3–4 weeks",
+        "revisions": "Revisions during development"
       }
     ],
     "cta": "Have a project? Contact me"

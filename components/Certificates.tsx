@@ -10,9 +10,9 @@ interface CertificatesProps {
 }
 
 const certificates = [
-  { id: 1, alt: "Sertifikat Sui Dev", img: "images/certificate/suidev.PNG" },
-  { id: 2, alt: "Sertifikat RevoU intro to Software Engineering", img: "images/certificate/revou.PNG" },
-  { id: 3, alt: "Sertifikat Dicoding", img: "images/certificate/dicoding.PNG" },
+  { id: 1, alt: "Sertifikat Sui Dev", img: "images/certificate/suidev.jpg" },
+  { id: 2, alt: "Sertifikat RevoU intro to Software Engineering", img: "images/certificate/revou.jpg" },
+  { id: 3, alt: "Sertifikat Dicoding", img: "images/certificate/dicoding.jpg" },
 ];
 
 export default function Certificates({ dict }: CertificatesProps) {
